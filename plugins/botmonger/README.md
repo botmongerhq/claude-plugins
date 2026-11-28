@@ -12,7 +12,7 @@ In Botmonger, open **Claude Code** (account menu) and tap **Create a connection 
 
 1. Install the plugin:
    ```sh
-   claude plugin marketplace add botmonger/claude-plugins && claude plugin install botmonger@botmonger
+   claude plugin marketplace add botmongerhq/claude-plugins && claude plugin install botmonger@botmonger
    ```
 2. Save the token. It goes in a file only you can read, never into a Claude Code conversation:
    ```sh
