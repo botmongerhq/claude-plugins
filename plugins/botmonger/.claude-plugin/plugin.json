@@ -1,7 +1,7 @@
 {
   "name": "botmonger",
   "description": "Chat with this Claude Code session from the Botmonger app on your Mac or iPhone, and allow or deny what it asks to run.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Botmonger",
     "url": "https://botmonger.com"
@@ -16,10 +16,20 @@
     "remote",
     "iphone"
   ],
-  "network": {
-    "hosts": [
-      "botmonger.com"
-    ]
-  },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "Botmonger connection token",
+      "description": "Connects this plugin to your Botmonger account. The setup command from Botmonger → Claude Code → Connect saves it for you. It can only carry Claude Code messages.",
+      "sensitive": true,
+      "required": true
+    },
+    "api_url": {
+      "type": "string",
+      "title": "Botmonger API address",
+      "description": "Leave as is unless Botmonger support asks you to change it.",
+      "default": "https://botmonger.com/api"
+    }
+  }
 }

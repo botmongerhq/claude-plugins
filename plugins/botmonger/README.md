@@ -8,17 +8,10 @@ Claude Code keeps running on your computer, in your project, with your Claude pl
 
 ## Setup
 
-In Botmonger, open **Claude Code** (account menu) and tap **Connect**. It shows one command with a setup code that works
-once, for 10 minutes. Paste it in Terminal:
-
-```sh
-curl -fsSL https://botmonger.com/api/claude-code/install | sh -s -- XXXX-XXXX
-```
-
-It checks Claude Code and [Node.js](https://nodejs.org) 18 or newer are installed (the plugin is one Node file with no
-packages to install), trades the code for
-a token saved to `~/.claude/channels/botmonger/.env` (readable only by you), installs this plugin, and adds a
-`botmonger-claude` command. Then, in any project folder:
+In the Botmonger app, open **Claude Code** (account menu) and tap **Connect**. Botmonger shows one setup command with a
+code that works once, for 10 minutes. Run it in Terminal. It checks that Claude Code and [Node.js](https://nodejs.org) 18
+or newer are installed, installs this plugin, saves your connection token in the plugin's settings (Claude Code keeps it
+in secure storage), and adds a `botmonger-claude` command. Then, in any project folder:
 
 ```sh
 botmonger-claude
@@ -28,15 +21,9 @@ Each project folder becomes its own conversation in Botmonger's sidebar; restart
 
 `botmonger-claude` runs `claude --dangerously-load-development-channels plugin:botmonger@botmonger`, passing along any
 other options you give it. Claude Code only accepts `--channels` for plugins on Anthropic's approved list; until
-Botmonger is on it, Claude Code asks you to confirm the development channel when it starts.
-
-### By hand
-
-```sh
-claude plugin marketplace add botmongerhq/claude-plugins && claude plugin install botmonger@botmonger
-mkdir -p ~/.claude/channels/botmonger && printf 'BOTMONGER_TOKEN=%s\n' '<token>' > ~/.claude/channels/botmonger/.env && chmod 600 ~/.claude/channels/botmonger/.env
-claude --dangerously-load-development-channels plugin:botmonger@botmonger
-```
+Botmonger is on it, Claude Code asks you to confirm the development channel when it starts. On Team and Enterprise plans,
+an admin can approve it for the organization instead, with `"channelsEnabled": true` and
+`"allowedChannelPlugins": [{ "marketplace": "botmonger", "plugin": "botmonger" }]` in managed settings.
 
 ## Tools
 
@@ -53,9 +40,9 @@ claude --dangerously-load-development-channels plugin:botmonger@botmonger
 
 ## Settings
 
-| Variable | Default |
+| Setting | |
 | --- | --- |
-| `BOTMONGER_TOKEN` | read from `~/.claude/channels/botmonger/.env` |
-| `BOTMONGER_URL` | `https://botmonger.com/api` |
-| `BOTMONGER_STATE_DIR` | `~/.claude/channels/botmonger` |
-| `BOTMONGER_HOST_NAME` | this computer's name |
+| `token` | Your connection token. Sensitive: Claude Code keeps it in secure storage. |
+| `api_url` | `https://botmonger.com/api`. Leave as is. |
+
+The computer's name shown in Botmonger comes from its host name; set `BOTMONGER_HOST_NAME` to use another.

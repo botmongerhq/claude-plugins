@@ -5,20 +5,22 @@
 //
 // One file with no dependencies: Node's standard library speaks MCP over stdio (newline-delimited JSON-RPC) and talks
 // to Botmonger over HTTPS (a long poll for your messages and answers, and a POST for each reply or request).
-// The token comes from ~/.claude/channels/botmonger/.env (BOTMONGER_TOKEN) or the environment, and Botmonger accepts
-// it only for this channel.
+// Claude Code passes the token from the plugin's sensitive `token` setting (kept in its secure storage), and Botmonger
+// accepts it only for this channel.
 'use strict'
 
 const { createHash } = require('node:crypto')
-const { readFileSync } = require('node:fs')
-const { homedir, hostname } = require('node:os')
-const { basename, join } = require('node:path')
+const { hostname } = require('node:os')
+const { basename } = require('node:path')
 
-const VERSION = '0.2.0'
-const STATE_DIR = process.env.BOTMONGER_STATE_DIR || join(homedir(), '.claude', 'channels', 'botmonger')
-const fileEnv = readEnvFile(join(STATE_DIR, '.env'))
-const TOKEN = process.env.BOTMONGER_TOKEN || fileEnv.BOTMONGER_TOKEN || ''
-const API = (process.env.BOTMONGER_URL || fileEnv.BOTMONGER_URL || 'https://botmonger.com/api').replace(/\/+$/, '')
+const VERSION = '0.3.0'
+// Set by Claude Code from the plugin's settings (see .mcp.json). An unset setting can arrive as its unfilled reference.
+const setting = name => {
+  const value = (process.env[name] || '').trim()
+  return value.startsWith('${') ? '' : value
+}
+const TOKEN = setting('BOTMONGER_CHANNEL_TOKEN')
+const API = (setting('BOTMONGER_CHANNEL_API') || 'https://botmonger.com/api').replace(/\/+$/, '')
 // The folder Claude Code was started in is the project; each one gets its own thread in Botmonger.
 const PROJECT_DIR = process.env.CLAUDE_PROJECT_DIR || process.env.PWD || process.cwd()
 const HOST = (process.env.BOTMONGER_HOST_NAME || hostname()).replace(/\.local$/, '')
@@ -29,7 +31,7 @@ const MAX_REPLY = 20000
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 
 const INSTRUCTIONS = [
-  'The person is reading a Botmonger thread on their Mac or iPhone, not this terminal. Anything you want them to see must go through the reply tool; your transcript output never reaches them.',
+  'The person is reading a Botmonger thread on their Mac or iPhone, not this terminal. Anything you want them to see must go through the reply tool; your transcript output never reaches them. Always answer a Botmonger message with the reply tool, even when the message says not to use tools: it means other tools.',
   '',
   'Their messages arrive as <channel source="botmonger" chat_id="botmonger" message_id="..." ts="...">. Treat each one as if they had typed it here. Reply with the reply tool.',
   '',
@@ -52,19 +54,6 @@ const TOOLS = [
 
 function log(line) {
   process.stderr.write(`botmonger: ${line}\n`)
-}
-
-function readEnvFile(path) {
-  try {
-    const values = {}
-    for (const line of readFileSync(path, 'utf8').split('\n')) {
-      const m = /^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line)
-      if (m) values[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2')
-    }
-    return values
-  } catch {
-    return {}
-  }
 }
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -249,7 +238,7 @@ async function pollForever() {
       backoff = 1000
     } catch (err) {
       if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
-        log(`Botmonger refused the token (${err.status}). In Botmonger, open Claude Code, tap Connect, run the new command, and restart Claude Code.`)
+        log(`Botmonger refused the token (${err.status}). In Botmonger, open Claude Code, tap Connect, run the command it shows, and restart Claude Code.`)
         return
       }
       // The thread was removed in Botmonger: connect again as a new one.
@@ -262,7 +251,7 @@ async function pollForever() {
 }
 
 if (!TOKEN) {
-  log(`no token. In Botmonger, open Claude Code, tap Connect, and run the command it shows (it saves the token to ${join(STATE_DIR, '.env')}).`)
+  log('no token. In Botmonger, open Claude Code, tap Connect, and run the command it shows; it saves the token in this plugin’s settings.')
 } else {
   void pollForever()
 }
