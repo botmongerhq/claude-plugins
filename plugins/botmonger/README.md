@@ -15,7 +15,8 @@ once, for 10 minutes. Paste it in Terminal:
 curl -fsSL https://botmonger.com/api/claude-code/install | sh -s -- XXXX-XXXX
 ```
 
-It checks Claude Code is installed, installs [Bun](https://bun.sh) if needed (the plugin runs on it), trades the code for
+It checks Claude Code and [Node.js](https://nodejs.org) 18 or newer are installed (the plugin is one Node file with no
+packages to install), trades the code for
 a token saved to `~/.claude/channels/botmonger/.env` (readable only by you), installs this plugin, and adds a
 `botmonger-claude` command. Then, in any project folder:
 
