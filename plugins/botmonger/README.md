@@ -8,27 +8,34 @@ Claude Code keeps running on your computer, in your project, with your Claude pl
 
 ## Setup
 
-In Botmonger, open **Claude Code** (account menu) and tap **Create a connection token**. It shows three commands to copy:
+In Botmonger, open **Claude Code** (account menu) and tap **Connect**. It shows one command with a setup code that works
+once, for 10 minutes. Paste it in Terminal:
 
-1. Install the plugin:
-   ```sh
-   claude plugin marketplace add botmongerhq/claude-plugins && claude plugin install botmonger@botmonger
-   ```
-2. Save the token. It goes in a file only you can read, never into a Claude Code conversation:
-   ```sh
-   mkdir -p ~/.claude/channels/botmonger && printf 'BOTMONGER_TOKEN=%s\n' '<token>' > ~/.claude/channels/botmonger/.env && chmod 600 ~/.claude/channels/botmonger/.env
-   ```
-3. Start Claude Code in your project with the channel:
-   ```sh
-   claude --dangerously-load-development-channels plugin:botmonger@botmonger
-   ```
-   Claude Code only accepts `--channels` for plugins on Anthropic's approved list. Until Botmonger is on it, use the
-   development flag; Claude Code asks you to confirm once when it starts.
+```sh
+curl -fsSL https://botmonger.com/api/claude-code/install | sh -s -- XXXX-XXXX
+```
 
-Each project folder you start Claude Code in becomes its own conversation in Botmonger's sidebar. If you restart in the
-same folder, the conversation continues there.
+It checks Claude Code is installed, installs [Bun](https://bun.sh) if needed (the plugin runs on it), trades the code for
+a token saved to `~/.claude/channels/botmonger/.env` (readable only by you), installs this plugin, and adds a
+`botmonger-claude` command. Then, in any project folder:
 
-Requires [Bun](https://bun.sh).
+```sh
+botmonger-claude
+```
+
+Each project folder becomes its own conversation in Botmonger's sidebar; restarting in the same folder continues it.
+
+`botmonger-claude` runs `claude --dangerously-load-development-channels plugin:botmonger@botmonger`, passing along any
+other options you give it. Claude Code only accepts `--channels` for plugins on Anthropic's approved list; until
+Botmonger is on it, Claude Code asks you to confirm the development channel when it starts.
+
+### By hand
+
+```sh
+claude plugin marketplace add botmongerhq/claude-plugins && claude plugin install botmonger@botmonger
+mkdir -p ~/.claude/channels/botmonger && printf 'BOTMONGER_TOKEN=%s\n' '<token>' > ~/.claude/channels/botmonger/.env && chmod 600 ~/.claude/channels/botmonger/.env
+claude --dangerously-load-development-channels plugin:botmonger@botmonger
+```
 
 ## Tools
 
@@ -38,8 +45,8 @@ Requires [Bun](https://bun.sh).
 
 ## Security
 
-- The token can only be used for this channel. Botmonger refuses it everywhere else in its API, and making a new token
-  disables the old one.
+- The token can only be used for this channel. Botmonger refuses it everywhere else in its API, and connecting again
+  replaces it, so earlier computers need the new command too.
 - Only you can see your sessions, send to them, or answer their permission requests.
 - Anyone who can send messages to this channel can steer this Claude Code session. Keep the token private.
 
