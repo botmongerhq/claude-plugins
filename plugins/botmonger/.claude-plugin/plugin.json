@@ -20,5 +20,6 @@
     "hosts": [
       "botmonger.com"
     ]
-  }
+  },
+  "license": "Apache-2.0"
 }
