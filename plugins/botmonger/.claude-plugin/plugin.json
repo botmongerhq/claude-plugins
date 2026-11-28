@@ -1,7 +1,7 @@
 {
   "name": "botmonger",
   "description": "Chat with this Claude Code session from the Botmonger app on your Mac or iPhone, and allow or deny what it asks to run.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Botmonger",
     "url": "https://botmonger.com"

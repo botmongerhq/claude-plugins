@@ -13,17 +13,18 @@ const { createHash } = require('node:crypto')
 const { hostname } = require('node:os')
 const { basename } = require('node:path')
 
-const VERSION = '0.3.0'
-// Set by Claude Code from the plugin's settings (see .mcp.json). An unset setting can arrive as its unfilled reference.
+const VERSION = '0.3.1'
+// Set by Claude Code from the plugin's settings (see .mcp.json), the only values read from the environment besides
+// CLAUDE_PROJECT_DIR. An unset setting can arrive as its unfilled reference.
 const setting = name => {
   const value = (process.env[name] || '').trim()
   return value.startsWith('${') ? '' : value
 }
-const TOKEN = setting('BOTMONGER_CHANNEL_TOKEN')
-const API = (setting('BOTMONGER_CHANNEL_API') || 'https://botmonger.com/api').replace(/\/+$/, '')
+const TOKEN = setting('CLAUDE_PLUGIN_OPTION_TOKEN')
+const API = (setting('CLAUDE_PLUGIN_OPTION_API_URL') || 'https://botmonger.com/api').replace(/\/+$/, '')
 // The folder Claude Code was started in is the project; each one gets its own thread in Botmonger.
-const PROJECT_DIR = process.env.CLAUDE_PROJECT_DIR || process.env.PWD || process.cwd()
-const HOST = (process.env.BOTMONGER_HOST_NAME || hostname()).replace(/\.local$/, '')
+const PROJECT_DIR = process.env.CLAUDE_PROJECT_DIR || process.cwd()
+const HOST = hostname().replace(/\.local$/, '')
 const MAX_REPLY = 20000
 
 // The MCP revisions this server speaks, newest first. Claude Code doesn't register a channel that negotiates a revision

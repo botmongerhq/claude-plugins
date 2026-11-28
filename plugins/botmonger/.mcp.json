@@ -2,10 +2,12 @@
   "mcpServers": {
     "botmonger": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/server.js"],
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server.js"
+      ],
       "env": {
-        "BOTMONGER_CHANNEL_TOKEN": "${user_config.token}",
-        "BOTMONGER_CHANNEL_API": "${user_config.api_url}"
+        "CLAUDE_PLUGIN_OPTION_TOKEN": "${user_config.token}",
+        "CLAUDE_PLUGIN_OPTION_API_URL": "${user_config.api_url}"
       }
     }
   }

@@ -45,4 +45,4 @@ an admin can approve it for the organization instead, with `"channelsEnabled": t
 | `token` | Your connection token. Sensitive: Claude Code keeps it in secure storage. |
 | `api_url` | `https://botmonger.com/api`. Leave as is. |
 
-The computer's name shown in Botmonger comes from its host name; set `BOTMONGER_HOST_NAME` to use another.
+Botmonger shows each session with its project folder's name and the computer's host name.
