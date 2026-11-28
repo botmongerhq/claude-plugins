@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "botmonger",
+  "description": "Botmonger plugins for Claude Code.",
+  "owner": { "name": "Botmonger" },
+  "plugins": [
+    {
+      "name": "botmonger",
+      "description": "Chat with this Claude Code session from the Botmonger app on your Mac or iPhone, and allow or deny what it asks to run.",
+      "category": "productivity",
+      "source": "./plugins/botmonger"
+    }
+  ]
+}
