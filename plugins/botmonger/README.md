@@ -25,10 +25,17 @@ Botmonger is on it, Claude Code asks you to confirm the development channel when
 an admin can approve it for the organization instead, with `"channelsEnabled": true` and
 `"allowedChannelPlugins": [{ "marketplace": "botmonger", "plugin": "botmonger" }]` in managed settings.
 
+Botmonger checks the connection each time the session starts. If Claude Code asks to use the Botmonger
+`acknowledge` tool, approve it to finish the check. If Terminal says channels are blocked by organization
+policy, ask a Claude Team owner to enable Channels in Organization settings → Claude Code, then restart
+`botmonger-claude`. A missing acknowledgment leaves the draft in the composer. After recovery you can
+resend individual messages marked **Delivery unconfirmed**.
+
 ## Tools
 
 | Tool | Purpose |
 | --- | --- |
+| `acknowledge` | Confirm receipt of a connection check or message without posting a chat reply. |
 | `reply` | Send a message to your Botmonger thread for this session. Markdown renders. Each reply notifies your devices. |
 
 ## Security

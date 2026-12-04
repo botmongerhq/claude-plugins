@@ -7,7 +7,8 @@
       ],
       "env": {
         "CLAUDE_PLUGIN_OPTION_TOKEN": "${user_config.token}",
-        "CLAUDE_PLUGIN_OPTION_API_URL": "${user_config.api_url}"
+        "CLAUDE_PLUGIN_OPTION_API_URL": "${user_config.api_url}",
+        "BOTMONGER_ACTIVITY_FILE": "${BOTMONGER_ACTIVITY_FILE:-disabled}"
       }
     }
   }
