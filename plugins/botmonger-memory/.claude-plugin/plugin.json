@@ -1,0 +1,17 @@
+{
+  "name": "botmonger-memory",
+  "displayName": "Botmonger Memory",
+  "description": "Keep your own notes and find them again from every AI app you connect, by meaning, words or dates.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Botmonger",
+    "email": "hello@botmonger.com",
+    "url": "https://botmonger.com"
+  },
+  "homepage": "https://memory.botmonger.com",
+  "repository": "https://github.com/botmongerhq/claude-plugins",
+  "privacyPolicyUrl": "https://memory.botmonger.com/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": ["memory", "notes", "mcp", "decisions", "preferences"],
+  "license": "Apache-2.0"
+}

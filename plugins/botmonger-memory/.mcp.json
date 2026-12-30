@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "botmonger-memory": {
+      "type": "http",
+      "url": "https://memory.botmonger.com/mcp"
+    }
+  }
+}
